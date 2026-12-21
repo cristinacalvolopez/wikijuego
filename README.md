@@ -2,6 +2,8 @@
 
 Un juego de navegación por la Wikipedia en español: empiezas en un artículo y tienes que llegar a otro usando solo los enlaces de cada página, sin volver atrás y sin buscar.
 
+**Juega en: <https://wikijuego.netlify.app>** (publicado en Netlify).
+
 La idea no es mía. Es un juego clásico, conocido como *wikirace* o «el juego de la Wikipedia», que unos amigos jugaban de niños: abrir un artículo aleatorio y llegar a un tema concreto en el menor número de clics. Este proyecto solo lo lleva a una aplicación web en español, con las reglas integradas y un enfoque educativo.
 
 ## Cómo se juega
@@ -15,7 +17,7 @@ Al terminar aparece un repaso con un resumen breve de cada artículo que has rec
 
 ## Modos
 
-- **Reto del día**: el mismo inicio y destino para todo el mundo cada día. Gana quien llegue con menos clics. El resultado se puede compartir.
+- **Reto del día**: el mismo inicio y destino para todo el mundo cada día. Cambia a medianoche (hora local). Gana quien llegue con menos clics y el resultado se puede compartir. El inicio sale de una lista de más de 300 temas cotidianos que se recorre entera antes de repetir ninguno.
 - **Clics limitados**: llega antes de gastar 5, 7, 10, 15 o 20 clics.
 - **Mínimo de clics**: sin límite. Se busca el camino más corto y te puedes rendir.
 - **Contrarreloj**: llega antes de que se acabe el tiempo (de 1 a 10 minutos).

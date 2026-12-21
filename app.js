@@ -21,7 +21,51 @@ const AREAS = {
   'Filosofía': ['Filosofía','Platón','Aristóteles','Immanuel Kant','Friedrich Nietzsche','Hannah Arendt','Ética','Existencialismo','Sócrates','René Descartes','Epistemología'],
   'Geografía': ['Río Amazonas','Monte Everest','Océano Pacífico','Sahara','Japón','México','Salamanca','Islandia','Cordillera de los Andes','Mar Mediterráneo','Antártida'],
 };
+// Inicios de los retos nº 1 a 355 (se conservan para que esos retos no cambien).
 const INICIOS_DIARIOS = ['Croqueta','Pingüino','Bicicleta','Tomate','Ajedrez','Jazz','Café','Faro','Paraguas','Gato','Origami','Tren','Abeja','Queso','Ópera','Baloncesto','Chocolate','Reloj','Guitarra','Telescopio','Pizza','Dinosaurio','Mariposa','Papel','Sushi','Flamenco','Carnaval','Robot','Patata','Ballena','Globo aerostático','Cometa','Helado','Tango','Volcán','Sello postal','Calcetín','Piano','Fútbol','Arcoíris'];
+// Inicios del reto diario desde el nº 356. Cambiar esta lista reordena los retos futuros (no los pasados).
+const INICIOS = [
+  'Croqueta', 'Pingüino', 'Bicicleta', 'Tomate', 'Ajedrez', 'Jazz', 'Café', 'Faro',
+  'Paraguas', 'Gato', 'Origami', 'Tren', 'Abeja', 'Queso', 'Ópera', 'Baloncesto',
+  'Chocolate', 'Reloj', 'Guitarra', 'Telescopio', 'Pizza', 'Dinosaurio', 'Mariposa', 'Papel',
+  'Sushi', 'Flamenco', 'Carnaval', 'Robot', 'Patata', 'Ballena', 'Globo aerostático', 'Cometa',
+  'Helado', 'Tango', 'Volcán', 'Sello postal', 'Calcetín', 'Piano', 'Fútbol', 'Arcoíris',
+  'Tortilla de patatas', 'Paella', 'Gazpacho', 'Aceite de oliva', 'Pan', 'Vino', 'Cerveza', 'Té',
+  'Miel', 'Arroz', 'Maíz', 'Cacao', 'Plátano', 'Fresa', 'Aguacate', 'Ajo',
+  'Cebolla', 'Pimiento', 'Lechuga', 'Zanahoria', 'Huevo (alimento)', 'Leche', 'Mantequilla', 'Azúcar',
+  'Sal', 'Pimienta negra', 'Canela', 'Vainilla', 'Hamburguesa', 'Taco', 'Empanada', 'Churro',
+  'Turrón', 'Sandía', 'Coco', 'Manzana', 'Uva', 'Limón', 'Palomitas de maíz', 'Galleta',
+  'Yogur', 'Jamón serrano', 'Perro', 'Caballo', 'Vaca', 'Oveja', 'Cerdo', 'Gallina',
+  'Pato', 'Águila', 'Loro', 'Delfín', 'Tiburón', 'Pulpo', 'Tortuga', 'Cocodrilo',
+  'Serpiente', 'Rana', 'Hormiga', 'Araña', 'Caracol', 'Lobo', 'Zorro', 'Oso',
+  'León', 'Tigre', 'Elefante', 'Jirafa', 'Cebra', 'Canguro', 'Koala', 'Panda gigante',
+  'Camello', 'Murciélago', 'Conejo', 'Erizo', 'Pavo real', 'Mosquito', 'Caballito de mar', 'Estrella de mar',
+  'Hipopótamo', 'Gorila', 'Colibrí', 'Lápiz', 'Bolígrafo', 'Libro', 'Gafas', 'Sombrero',
+  'Zapato', 'Tijeras', 'Martillo', 'Llave', 'Candado', 'Espejo', 'Lámpara incandescente', 'Teléfono móvil',
+  'Televisión', 'Radio (medio de comunicación)', 'Cámara fotográfica', 'Brújula', 'Mapa', 'Globo terráqueo', 'Silla', 'Cama',
+  'Escalera', 'Ventana', 'Puerta', 'Ascensor', 'Paracaídas', 'Submarino', 'Avión', 'Barco',
+  'Automóvil', 'Motocicleta', 'Monopatín', 'Cohete', 'Satélite artificial', 'Semáforo', 'Puente', 'Castillo',
+  'Molino de viento', 'Iglú', 'Rascacielos', 'Mochila', 'Bañera', 'Microondas', 'Lavadora', 'Peine',
+  'Cepillo de dientes', 'Jabón', 'Perfume', 'Corbata', 'Pantalón vaquero', 'Bufanda', 'Moneda', 'Billete de banco',
+  'Tarjeta de crédito', 'Ordenador personal', 'Teclado (informática)', 'Ratón (informática)', 'Auriculares', 'Altavoz', 'Videojuego', 'Cine',
+  'Circo', 'Teatro', 'Ilusionismo', 'Payaso', 'Títere', 'Historieta', 'Animación', 'Muñeca',
+  'Yoyó', 'Cubo de Rubik', 'Rompecabezas', 'Dominó', 'Parchís', 'Baraja española', 'Lotería', 'Tenis',
+  'Natación', 'Ciclismo', 'Esquí', 'Surf', 'Boxeo', 'Atletismo', 'Golf', 'Balonmano',
+  'Voleibol', 'Rugby', 'Yoga', 'Karate', 'Escalada', 'Fórmula 1', 'Juegos Olímpicos', 'Barbie',
+  'Tetris', 'Pokémon', 'Parque de atracciones', 'Montaña rusa', 'Fuegos artificiales', 'Cometa (juguete)', 'Escondite', 'Ping-pong',
+  'Nube', 'Lluvia', 'Nieve', 'Rayo', 'Tornado', 'Huracán', 'Desierto', 'Selva',
+  'Montaña', 'Río', 'Lago', 'Isla', 'Playa', 'Cueva', 'Glaciar', 'Géiser',
+  'Cascada', 'Bosque', 'Girasol', 'Rosa', 'Cactaceae', 'Árbol', 'Bambú', 'Diamante',
+  'Oro', 'Arena', 'Fuego', 'Hielo', 'Viento', 'Luna', 'Sol', 'Eclipse',
+  'Aurora polar', 'Terremoto', 'Tsunami', 'Coral', 'Musgo', 'Tulipán', 'Olivo', 'Pino',
+  'Violín', 'Batería (instrumento musical)', 'Flauta', 'Trompeta', 'Saxofón', 'Acordeón', 'Gaita', 'Castañuelas',
+  'Reguetón', 'Rock', 'Salsa (género musical)', 'Ballet', 'Coro', 'Arpa', 'Karaoke', 'Disco de vinilo',
+  'Navidad', 'Halloween', 'Cumpleaños', 'Boda', 'Zombi', 'Vampiro', 'Dragón', 'Unicornio',
+  'Piratería', 'Ninja', 'Samurái', 'Vikingo', 'Fantasma', 'Brujería', 'Superhéroe', 'Emoji',
+  'Correo electrónico', 'Bitcoin', 'Selfi', 'Reyes Magos', 'Ratoncito Pérez', 'Fallas', 'Tomatina', 'Día de Muertos',
+  'Año Nuevo chino', 'Feria de Abril',
+];
+const RETO_V2 = 356; // desde aquí: listas barajadas y recorridas en orden, sin repetir hasta agotarlas
 const AREA_TODAS = 'Todas';
 
 const NS_PROHIBIDOS = /^(archivo|file|imagen|image|categoría|category|especial|special|ayuda|help|wikipedia|wp|plantilla|template|portal|usuario|usuaria|user|discusión|talk|mediawiki|módulo|module|wikiproyecto|[a-záéíóú]+ discusión)\s*:/i;
@@ -129,10 +173,23 @@ function mostrar(v) {
 }
 
 /* ---------- Reto del día ---------- */
+function barajar(arr, semilla) {
+  const r = rng(semilla), a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
 function calcularReto() {
   const num = hoyNum();
-  const r = rng(num * 7919);
   const todos = Object.values(AREAS).flat();
+  if (num >= RETO_V2) {
+    const k = num - RETO_V2, inis = barajar(INICIOS, 20261221), dests = barajar(todos, 1221);
+    const inicio = inis[k % inis.length];
+    let destino = dests[k % dests.length];
+    if (norm(destino) === norm(inicio)) destino = dests[(k + 1) % dests.length];
+    return {num, inicio, destino};
+  }
+  const r = rng(num * 7919);
   const inicio = INICIOS_DIARIOS[Math.floor(r() * INICIOS_DIARIOS.length)];
   let destino = todos[Math.floor(r() * todos.length)];
   if (norm(destino) === norm(inicio)) destino = todos[(todos.indexOf(destino) + 1) % todos.length];
@@ -144,8 +201,8 @@ function partidaDiaria(num) { return partidas().find(p => p.modo === 'diario' &&
 function pintarReto() {
   reto = calcularReto();
   $('retoNum').textContent = 'Reto del día · nº ' + reto.num;
-  $('retoIni').textContent = reto.inicio;
-  $('retoFin').textContent = reto.destino;
+  $('retoIni').textContent = reto.inicio.replace(/ \(.*\)$/, '');
+  $('retoFin').textContent = reto.destino.replace(/ \(.*\)$/, '');
   const hecha = partidaDiaria(reto.num);
   if (hecha) {
     $('retoTxt').textContent = hecha.gano ? `Hecho en ${hecha.clics} clics. Vuelve mañana para un reto nuevo.` : 'Hoy no pudo ser. Vuelve mañana para un reto nuevo.';
