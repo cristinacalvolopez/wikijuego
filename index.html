@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikijuego</title>
+<meta name="description" content="Juego diario de navegación por la Wikipedia en español: de un artículo a otro usando solo sus enlaces, sin volver atrás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="cab">
+  <button type="button" class="icono" id="btnAyuda" aria-label="Cómo se juega">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.4" r=".6" class="lleno"/></svg>
+  </button>
+  <button type="button" class="titulo" id="btnInicio">Wikijuego</button>
+  <button type="button" class="icono" id="btnRecords" aria-label="Estadísticas y récords">
+    <svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>
+  </button>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section id="v-inicio" class="vista">
+  <div class="col">
+    <div class="reto" id="reto">
+      <p class="et" id="retoNum">Reto del día</p>
+      <div class="par">
+        <div class="casilla-art" id="retoIni">…</div>
+        <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <div class="casilla-art meta" id="retoFin">…</div>
+      </div>
+      <p class="reto-txt" id="retoTxt">El mismo camino para todo el mundo. Gana quien llegue con menos clics.</p>
+      <button type="button" class="cta" id="jugarReto">Jugar el reto</button>
+    </div>
+
+    <div class="sep"><span>o partida libre</span></div>
+
+    <form id="ajustes" novalidate>
+      <p class="et">Modo</p>
+      <div class="segmentos tres" role="radiogroup" aria-label="Modo de juego">
+        <label><input type="radio" name="modo" value="limite" checked><span>Clics<br>limitados</span></label>
+        <label><input type="radio" name="modo" value="minimo"><span>Mínimo<br>de clics</span></label>
+        <label><input type="radio" name="modo" value="tiempo"><span>Contra<br>reloj</span></label>
+      </div>
+      <div class="opcion" id="optLimite">
+        <span>Clics disponibles</span>
+        <div class="paso" data-campo="maxClics" data-valores="5,7,10,15,20"><button type="button" data-d="-1" aria-label="Menos">−</button><b id="maxClicsTxt">10</b><button type="button" data-d="1" aria-label="Más">+</button></div>
+      </div>
+      <div class="opcion" id="optTiempo" hidden>
+        <span>Minutos</span>
+        <div class="paso" data-campo="minutos" data-valores="1,2,3,5,10"><button type="button" data-d="-1" aria-label="Menos">−</button><b id="minutosTxt">3</b><button type="button" data-d="1" aria-label="Más">+</button></div>
+      </div>
+      <p class="opcion-nota" id="optMinimo" hidden>Sin límite. Puedes rendirte cuando quieras.</p>
+
+      <p class="et">Destino</p>
+      <div class="segmentos" role="radiogroup" aria-label="Tipo de destino">
+        <label><input type="radio" name="tipoDestino" value="azar" checked><span>Por área</span></label>
+        <label><input type="radio" name="tipoDestino" value="elegir"><span>Lo elijo yo</span></label>
+      </div>
+      <div class="areas" id="areas" role="radiogroup" aria-label="Área de conocimiento"></div>
+      <div class="buscador" id="buscador" hidden>
+        <input type="search" id="q" placeholder="Sociología, Max Weber, fotosíntesis…" autocomplete="off" aria-label="Buscar artículo de destino">
+        <ul class="sugerencias" id="sugerencias" role="listbox" hidden></ul>
+      </div>
+      <div class="ficha" id="ficha"></div>
+      <div class="fila-btn">
+        <button type="button" class="sec" id="otroDestino">Otro destino</button>
+        <button type="submit" class="cta" id="empezar">Empezar</button>
+      </div>
+    </form>
+
+    <div class="sep"><span>o para clase</span></div>
+    <button type="button" class="sec ancho" id="irCrear">Crear un reto para clase</button>
+    <p class="nota centro">Elige inicio y destino por asignatura y compártelo con un enlace.</p>
+  </div>
+</section>
+
+<!-- ============ CREAR RETO DE CLASE ============ -->
+<section id="v-crear" class="vista" hidden>
+  <div class="col">
+    <h1 class="sec-tit">Crear un reto para clase</h1>
+    <p class="nota centro">Elige inicio y destino y genera un enlace. Cada estudiante juega el mismo camino y puede enviarte su resultado con la ruta completa.</p>
+    <form id="crear" novalidate>
+      <p class="et">Asignatura</p>
+      <div class="areas" id="crAsig" role="radiogroup" aria-label="Asignatura"></div>
+      <input type="text" class="campo" id="crAsigOtra" maxlength="40" placeholder="Nombre de la asignatura" aria-label="Nombre de la asignatura" hidden>
+
+      <p class="et"><label for="crTitulo">Título del reto (opcional)</label></p>
+      <input type="text" class="campo" id="crTitulo" maxlength="80" placeholder="Tema 4: la Ilustración">
+
+      <p class="et">Artículo de inicio</p>
+      <div class="buscador">
+        <input type="search" id="crIniQ" placeholder="Busca un artículo…" autocomplete="off" aria-label="Buscar artículo de inicio">
+        <ul class="sugerencias" id="crIniSug" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="texto" id="crIniAzar">Elegir uno al azar</button>
+      <div class="ficha vacia" id="crIniFicha">Sin elegir</div>
+
+      <p class="et">Artículo de destino</p>
+      <div class="buscador">
+        <input type="search" id="crFinQ" placeholder="Busca un artículo…" autocomplete="off" aria-label="Buscar artículo de destino">
+        <ul class="sugerencias" id="crFinSug" role="listbox" hidden></ul>
+      </div>
+      <div class="ficha vacia" id="crFinFicha">Sin elegir</div>
+
+      <p class="et">Modo</p>
+      <div class="segmentos tres" role="radiogroup" aria-label="Modo del reto">
+        <label><input type="radio" name="crModo" value="limite" checked><span>Clics<br>limitados</span></label>
+        <label><input type="radio" name="crModo" value="minimo"><span>Mínimo<br>de clics</span></label>
+        <label><input type="radio" name="crModo" value="tiempo"><span>Contra<br>reloj</span></label>
+      </div>
+      <div class="opcion" id="crOptLimite">
+        <span>Clics disponibles</span>
+        <div class="paso" data-obj="cr" data-campo="maxClics" data-valores="5,7,10,15,20"><button type="button" data-d="-1" aria-label="Menos">−</button><b id="crmaxClicsTxt">10</b><button type="button" data-d="1" aria-label="Más">+</button></div>
+      </div>
+      <div class="opcion" id="crOptTiempo" hidden>
+        <span>Minutos</span>
+        <div class="paso" data-obj="cr" data-campo="minutos" data-valores="1,2,3,5,10"><button type="button" data-d="-1" aria-label="Menos">−</button><b id="crminutosTxt">3</b><button type="button" data-d="1" aria-label="Más">+</button></div>
+      </div>
+
+      <button type="submit" class="cta ancho">Generar enlace</button>
+    </form>
+
+    <div id="crResultado" hidden>
+      <p class="et"><label for="crEnlace">Enlace para compartir con tu grupo</label></p>
+      <input type="text" class="campo" id="crEnlace" readonly>
+      <div class="fila-btn">
+        <button type="button" class="sec" id="crProbar">Probarlo</button>
+        <button type="button" class="cta" id="crCopiar">Copiar enlace</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RETO DE CLASE (alumnado) ============ -->
+<section id="v-clase" class="vista" hidden>
+  <div class="col reto">
+    <p class="et" id="claseAsig">Reto de clase</p>
+    <h1 class="final-tit" id="claseTitulo">Reto de clase</h1>
+    <div class="par">
+      <div class="casilla-art" id="claseIni"></div>
+      <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      <div class="casilla-art meta" id="claseFin"></div>
+    </div>
+    <p class="reto-txt" id="claseModo"></p>
+    <p class="et"><label for="claseNombre">Tu nombre (aparecerá en el resultado que envíes)</label></p>
+    <input type="text" class="campo" id="claseNombre" maxlength="40" autocomplete="name">
+    <button type="button" class="cta ancho" id="claseEmpezar">Empezar</button>
+  </div>
+</section>
+
+<!-- ============ JUEGO ============ -->
+<section id="v-juego" class="vista" hidden>
+  <div class="hud">
+    <div class="hud-in">
+      <button type="button" class="hud-destino" id="verDestino"><span>Destino</span><b id="hudDestino">—</b></button>
+      <div class="hud-tiempo"><span id="hudTiempoEt">Tiempo</span><b id="hudTiempo">0:00</b></div>
+      <button type="button" class="sec pequeno" id="rendirse">Rendirse</button>
+    </div>
+    <div class="casillas" id="casillas" aria-label="Clics"></div>
+  </div>
+  <article class="papel">
+    <p class="ruta-actual" id="rutaActual"></p>
+    <h1 id="artTitulo"></h1>
+    <div id="artCuerpo" class="art-cuerpo"></div>
+  </article>
+  <div class="cargando" id="cargando" hidden><span class="puntos"><i></i><i></i><i></i></span></div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section id="v-final" class="vista" hidden>
+  <div class="col">
+    <p class="et centro" id="finalModo"></p>
+    <h1 class="final-tit" id="finalTitulo"></h1>
+    <p class="final-sub" id="finalSub"></p>
+    <p class="sello" id="finalSello" hidden>Nuevo récord</p>
+    <div class="cuadros" id="finalCuadros" aria-hidden="true"></div>
+    <div class="cifras" id="finalCifras"></div>
+    <div class="fila-btn">
+      <button type="button" class="cta" id="copiar">Compartir resultado</button>
+      <button type="button" class="sec" id="revancha">Revancha</button>
+    </div>
+
+    <h2>Lo que has recorrido</h2>
+    <p class="nota">Un resumen de cada artículo de tu camino, para repasar lo que has leído.</p>
+    <ol class="repaso" id="finalRepaso"></ol>
+
+    <div class="fila-btn">
+      <button type="button" class="sec" id="otraPartida">Nueva partida</button>
+      <button type="button" class="sec" id="finalRecords">Estadísticas</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉCORDS ============ -->
+<section id="v-records" class="vista" hidden>
+  <div class="col">
+    <h1 class="sec-tit">Estadísticas</h1>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" data-modo="diario" aria-selected="true">Diario</button>
+      <button type="button" role="tab" data-modo="limite" aria-selected="false">Limitados</button>
+      <button type="button" role="tab" data-modo="minimo" aria-selected="false">Mínimo</button>
+      <button type="button" role="tab" data-modo="tiempo" aria-selected="false">Reloj</button>
+    </div>
+    <div class="cifras" id="recCifras"></div>
+    <h2 id="recDistTit">Distribución de clics</h2>
+    <div class="distrib" id="recDist"></div>
+    <h2>Mejores partidas</h2>
+    <div id="recTabla"></div>
+    <p class="centro"><button type="button" class="texto peligro" id="borrar">Borrar todos los datos</button></p>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  Artículos cargados en directo desde la <a href="https://es.wikipedia.org/" target="_blank" rel="noopener">Wikipedia en español</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+</footer>
+
+<dialog id="dlgAyuda" class="dlg">
+  <form method="dialog" class="dlg-in">
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <h2>Cómo se juega</h2>
+    <p>Llega del artículo de inicio al artículo destino <b>usando solo los enlaces</b> de cada página.</p>
+    <ul>
+      <li>Cada enlace que pulsas es un clic.</li>
+      <li>No puedes volver atrás ni usar un buscador.</li>
+      <li>Solo cuentan los enlaces a otros artículos. Imágenes, categorías y enlaces externos están desactivados.</li>
+      <li>Pulsa el nombre del destino arriba para releer de qué trata.</li>
+      <li>El reloj se para mientras carga cada página.</li>
+    </ul>
+    <div class="ejemplo" aria-hidden="true"><i class="c-paso"></i><i class="c-paso"></i><i class="c-paso"></i><i class="c-meta"></i><i></i><i></i></div>
+    <p class="nota">Tres clics de paso y uno final que llega al destino.</p>
+    <p><b>Reto del día:</b> un par nuevo cada día, igual para todo el mundo. En partida libre eliges modo y destino.</p>
+    <p class="nota">Al terminar verás un repaso con un resumen de cada artículo que has visitado.</p>
+  </form>
+</dialog>
+
+<dialog id="dlgDestino" class="dlg">
+  <form method="dialog" class="dlg-in">
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <p class="et">Tu destino</p>
+    <div id="dlgDestinoCont"></div>
+  </form>
+</dialog>
+
+<dialog id="dlgConfirmar" class="dlg">
+  <div class="dlg-in">
+    <p id="dlgConfirmarTxt"></p>
+    <div class="fila-btn">
+      <button type="button" class="sec" id="dlgNo">Cancelar</button>
+      <button type="button" class="cta" id="dlgSi">Sí</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
