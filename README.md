@@ -72,6 +72,7 @@ y después abrir <http://localhost:8000> en el navegador.
 
 - Clasificación global del reto del día.
 
-## Contenido
+## Licencia
 
-Los artículos proceden de la Wikipedia en español y están disponibles bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **Código**: licencia [MIT](LICENSE).
+- **Artículos**: no forman parte del repositorio. Se cargan en directo desde la Wikipedia en español y están disponibles bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
